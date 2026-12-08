@@ -1,0 +1,1190 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": {
+    "source": "functions"
+  },
+  "hosting": [
+    {
+      "target": "main-site",
+      "public": "dist-public",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin-allow-popups"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://recaptchaenterprise.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://us-central1-hr-portal-unique-delta.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com; img-src 'self' data: blob: https://storage.googleapis.com https://*.googleapis.com https://*.firebasestorage.app https://*.googleusercontent.com https://www.google.com https://www.gstatic.com https://udfonline.in https://*.udfonline.in https://www.transparenttextures.com; frame-src 'self' blob: https://*.firebaseapp.com https://accounts.google.com https://www.google.com/recaptcha/ https://recaptchaenterprise.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:;"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), microphone=(), geolocation=(self)"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(eot|otf|ttf|ttc|woff|font.css)",
+          "headers": [
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        },
+        {
+          "source": "robots.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "sitemap.xml",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/xml; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "llms.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "google8aaac7081881f131.html",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/html; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css|webp|png|jpg|svg)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "**/@(sw.js|sw-v2.js|registerSW.js|workbox-*.js|index.html|version.json)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "version.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/api/getDraftSubmissionSecure",
+          "function": "getDraftSubmissionSecure"
+        },
+        {
+          "source": "/api/hashCandidatePasswordServer",
+          "function": "hashCandidatePasswordServer"
+        },
+        {
+          "source": "/api/checkGlobalUniqueness",
+          "function": "checkGlobalUniqueness"
+        },
+        {
+          "source": "/api/createStaffUser",
+          "function": "createStaffUser"
+        },
+        {
+          "source": "/api/deleteStaffUser",
+          "function": "deleteStaffUser"
+        },
+        {
+          "source": "/api/setStaffUserStatus",
+          "function": "setStaffUserStatus"
+        },
+        {
+          "source": "/api/resetStaffUserPassword",
+          "function": "resetStaffUserPassword"
+        },
+        {
+          "source": "/api/employeeGoogleLogin",
+          "function": "employeeGoogleLogin"
+        },
+        {
+          "source": "/api/employeeLogin",
+          "function": "employeeLogin"
+        },
+        {
+          "source": "/api/verifyAndResetEmployeePassword",
+          "function": "verifyAndResetEmployeePassword"
+        },
+        {
+          "source": "/api/changeEmployeePassword",
+          "function": "changeEmployeePassword"
+        },
+        {
+          "source": "/api/linkEmployeeGoogleAccount",
+          "function": "linkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/verifyEmployeePassword",
+          "function": "verifyEmployeePassword"
+        },
+        {
+          "source": "/api/unlinkEmployeeGoogleAccount",
+          "function": "unlinkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/setupEmployeePassword",
+          "function": "setupEmployeePassword"
+        },
+        {
+          "source": "/api/selfLinkGoogleAccount",
+          "function": "selfLinkGoogleAccount"
+        },
+        {
+          "source": "/api/adminControlEmployeeAuth",
+          "function": "adminControlEmployeeAuth"
+        },
+        {
+          "source": "/api/getSecureDocumentURL",
+          "function": "getSecureDocumentURL"
+        },
+        {
+          "source": "/api/getBatchSignedViewUrls",
+          "function": "getBatchSignedViewUrls"
+        },
+        {
+          "source": "/api/moveStorageFolder",
+          "function": "moveStorageFolder"
+        },
+        {
+          "source": "/api/deleteStoragePath",
+          "function": "deleteStoragePath"
+        },
+        {
+          "source": "/api/getStorageFolderSizeServer",
+          "function": "getStorageFolderSizeServer"
+        },
+        {
+          "source": "/api/claimEmployeeProfile",
+          "function": "claimEmployeeProfile"
+        },
+        {
+          "source": "/api/getSystemMetrics",
+          "function": "getSystemMetrics"
+        },
+        {
+          "source": "/api/checkForgotPasswordEmployeeStatus",
+          "function": "checkForgotPasswordEmployeeStatus"
+        },
+        {
+          "source": "/api/resolveUsernameToEmail",
+          "function": "resolveUsernameToEmail"
+        },
+        {
+          "source": "/api/recordReferralMetricServer",
+          "function": "recordReferralMetricServer"
+        },
+        {
+          "source": "/api/syncStaffGoogleLogin",
+          "function": "syncStaffGoogleLogin"
+        },
+        {
+          "source": "/api/getUploadUrl",
+          "function": "getUploadUrl"
+        },
+        {
+          "source": "/api/setAdminClaims",
+          "function": "setAdminClaims"
+        },
+        {
+          "source": "/api/refreshAdminClaims",
+          "function": "refreshAdminClaims"
+        },
+        {
+          "source": "/api/getCorrectionChallenge",
+          "function": "getCorrectionChallenge"
+        },
+        {
+          "source": "/api/verifyCorrectionIdentity",
+          "function": "verifyCorrectionIdentity"
+        },
+        {
+          "source": "/api/submitCorrectionServer",
+          "function": "submitCorrectionServer"
+        },
+        {
+          "source": "/api/processRequestReviewServer",
+          "function": "processRequestReviewServer"
+        },
+        {
+          "source": "/api/approveOnboardingServer",
+          "function": "approveOnboardingServer"
+        },
+        {
+          "source": "/api/relieveEmployeeServer",
+          "function": "relieveEmployeeServer"
+        },
+        {
+          "source": "/api/rejoinEmployeeServer",
+          "function": "rejoinEmployeeServer"
+        },
+        {
+          "source": "/api/logClientAuditEvent",
+          "function": "logClientAuditEvent"
+        },
+        {
+          "source": "/api/completeTrainingQuizServer",
+          "function": "completeTrainingQuizServer"
+        },
+        {
+          "source": "/api/syncEmployeeToGoogleDriveServer",
+          "function": "syncEmployeeToGoogleDriveServer"
+        },
+        {
+          "source": "/api/syncSubmissionToSheetsServer",
+          "function": "syncSubmissionToSheetsServer"
+        },
+        {
+          "source": "/api/permanentDeleteEmployeeServer",
+          "function": "permanentDeleteEmployeeServer"
+        },
+        {
+          "source": "/api/restoreRecycleBinServer",
+          "function": "restoreRecycleBinServer"
+        },
+        {
+          "source": "/api/deleteSiteServer",
+          "function": "deleteSiteServer"
+        },
+        {
+          "source": "/api/promoteEmployeeServer",
+          "function": "promoteEmployeeServer"
+        },
+        {
+          "source": "/api/bulkImportEmployeesServer",
+          "function": "bulkImportEmployeesServer"
+        },
+        {
+          "source": "/api/recordDailyStreakServer",
+          "function": "recordDailyStreakServer"
+        },
+        {
+          "source": "/api/redeemRewardServer",
+          "function": "redeemRewardServer"
+        },
+        {
+          "source": "/api/sendNotificationServer",
+          "function": "sendNotificationServer"
+        },
+        {
+          "source": "/api/completeBgvReviewServer",
+          "function": "completeBgvReviewServer"
+        },
+        {
+          "source": "/api/deleteWorkflowRequestServer",
+          "function": "deleteWorkflowRequestServer"
+        },
+        {
+          "source": "/api/createDisciplinaryActionServer",
+          "function": "createDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/deleteDisciplinaryActionServer",
+          "function": "deleteDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/completeOwnStaffPasswordChange",
+          "function": "completeOwnStaffPasswordChange"
+        },
+        {
+          "source": "/api/verifyEmployeeResetDetails",
+          "function": "verifyEmployeeResetDetails"
+        },
+        {
+          "source": "/api/updateEmployeeIdServer",
+          "function": "updateEmployeeIdServer"
+        },
+        {
+          "source": "/api/updateStaffUserServer",
+          "function": "updateStaffUserServer"
+        },
+        {
+          "source": "/api/getEngagementLeaderboardServer",
+          "function": "getEngagementLeaderboardServer"
+        },
+        {
+          "source": "/api/submitContactInquiryServer",
+          "function": "submitContactInquiryServer"
+        },
+        {
+          "source": "/api/updateSiteInfoServer",
+          "function": "updateSiteInfoServer"
+        },
+        {
+          "source": "/api/adjustLeaveBalanceServer",
+          "function": "adjustLeaveBalanceServer"
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    {
+      "target": "admin-portal",
+      "public": "dist-admin",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "robots.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin-allow-popups"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://recaptchaenterprise.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://us-central1-hr-portal-unique-delta.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com; img-src 'self' data: blob: https://storage.googleapis.com https://*.googleapis.com https://*.firebasestorage.app https://*.googleusercontent.com https://www.google.com https://www.gstatic.com https://udfonline.in https://*.udfonline.in https://www.transparenttextures.com; frame-src 'self' blob: https://*.firebaseapp.com https://accounts.google.com https://www.google.com/recaptcha/ https://recaptchaenterprise.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:;"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), microphone=(), geolocation=(self)"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(eot|otf|ttf|ttc|woff|font.css)",
+          "headers": [
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css|webp|png|jpg|svg)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "**/@(sw.js|sw-v2.js|registerSW.js|workbox-*.js|index.html|version.json)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "version.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/api/getDraftSubmissionSecure",
+          "function": "getDraftSubmissionSecure"
+        },
+        {
+          "source": "/api/hashCandidatePasswordServer",
+          "function": "hashCandidatePasswordServer"
+        },
+        {
+          "source": "/api/checkGlobalUniqueness",
+          "function": "checkGlobalUniqueness"
+        },
+        {
+          "source": "/api/createStaffUser",
+          "function": "createStaffUser"
+        },
+        {
+          "source": "/api/deleteStaffUser",
+          "function": "deleteStaffUser"
+        },
+        {
+          "source": "/api/setStaffUserStatus",
+          "function": "setStaffUserStatus"
+        },
+        {
+          "source": "/api/resetStaffUserPassword",
+          "function": "resetStaffUserPassword"
+        },
+        {
+          "source": "/api/employeeGoogleLogin",
+          "function": "employeeGoogleLogin"
+        },
+        {
+          "source": "/api/employeeLogin",
+          "function": "employeeLogin"
+        },
+        {
+          "source": "/api/verifyAndResetEmployeePassword",
+          "function": "verifyAndResetEmployeePassword"
+        },
+        {
+          "source": "/api/changeEmployeePassword",
+          "function": "changeEmployeePassword"
+        },
+        {
+          "source": "/api/linkEmployeeGoogleAccount",
+          "function": "linkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/verifyEmployeePassword",
+          "function": "verifyEmployeePassword"
+        },
+        {
+          "source": "/api/unlinkEmployeeGoogleAccount",
+          "function": "unlinkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/setupEmployeePassword",
+          "function": "setupEmployeePassword"
+        },
+        {
+          "source": "/api/selfLinkGoogleAccount",
+          "function": "selfLinkGoogleAccount"
+        },
+        {
+          "source": "/api/adminControlEmployeeAuth",
+          "function": "adminControlEmployeeAuth"
+        },
+        {
+          "source": "/api/getSecureDocumentURL",
+          "function": "getSecureDocumentURL"
+        },
+        {
+          "source": "/api/getBatchSignedViewUrls",
+          "function": "getBatchSignedViewUrls"
+        },
+        {
+          "source": "/api/moveStorageFolder",
+          "function": "moveStorageFolder"
+        },
+        {
+          "source": "/api/deleteStoragePath",
+          "function": "deleteStoragePath"
+        },
+        {
+          "source": "/api/getStorageFolderSizeServer",
+          "function": "getStorageFolderSizeServer"
+        },
+        {
+          "source": "/api/claimEmployeeProfile",
+          "function": "claimEmployeeProfile"
+        },
+        {
+          "source": "/api/getSystemMetrics",
+          "function": "getSystemMetrics"
+        },
+        {
+          "source": "/api/checkForgotPasswordEmployeeStatus",
+          "function": "checkForgotPasswordEmployeeStatus"
+        },
+        {
+          "source": "/api/resolveUsernameToEmail",
+          "function": "resolveUsernameToEmail"
+        },
+        {
+          "source": "/api/recordReferralMetricServer",
+          "function": "recordReferralMetricServer"
+        },
+        {
+          "source": "/api/syncStaffGoogleLogin",
+          "function": "syncStaffGoogleLogin"
+        },
+        {
+          "source": "/api/getUploadUrl",
+          "function": "getUploadUrl"
+        },
+        {
+          "source": "/api/setAdminClaims",
+          "function": "setAdminClaims"
+        },
+        {
+          "source": "/api/refreshAdminClaims",
+          "function": "refreshAdminClaims"
+        },
+        {
+          "source": "/api/getCorrectionChallenge",
+          "function": "getCorrectionChallenge"
+        },
+        {
+          "source": "/api/verifyCorrectionIdentity",
+          "function": "verifyCorrectionIdentity"
+        },
+        {
+          "source": "/api/submitCorrectionServer",
+          "function": "submitCorrectionServer"
+        },
+        {
+          "source": "/api/processRequestReviewServer",
+          "function": "processRequestReviewServer"
+        },
+        {
+          "source": "/api/approveOnboardingServer",
+          "function": "approveOnboardingServer"
+        },
+        {
+          "source": "/api/relieveEmployeeServer",
+          "function": "relieveEmployeeServer"
+        },
+        {
+          "source": "/api/rejoinEmployeeServer",
+          "function": "rejoinEmployeeServer"
+        },
+        {
+          "source": "/api/logClientAuditEvent",
+          "function": "logClientAuditEvent"
+        },
+        {
+          "source": "/api/completeTrainingQuizServer",
+          "function": "completeTrainingQuizServer"
+        },
+        {
+          "source": "/api/syncEmployeeToGoogleDriveServer",
+          "function": "syncEmployeeToGoogleDriveServer"
+        },
+        {
+          "source": "/api/syncSubmissionToSheetsServer",
+          "function": "syncSubmissionToSheetsServer"
+        },
+        {
+          "source": "/api/permanentDeleteEmployeeServer",
+          "function": "permanentDeleteEmployeeServer"
+        },
+        {
+          "source": "/api/restoreRecycleBinServer",
+          "function": "restoreRecycleBinServer"
+        },
+        {
+          "source": "/api/deleteSiteServer",
+          "function": "deleteSiteServer"
+        },
+        {
+          "source": "/api/promoteEmployeeServer",
+          "function": "promoteEmployeeServer"
+        },
+        {
+          "source": "/api/bulkImportEmployeesServer",
+          "function": "bulkImportEmployeesServer"
+        },
+        {
+          "source": "/api/recordDailyStreakServer",
+          "function": "recordDailyStreakServer"
+        },
+        {
+          "source": "/api/redeemRewardServer",
+          "function": "redeemRewardServer"
+        },
+        {
+          "source": "/api/sendNotificationServer",
+          "function": "sendNotificationServer"
+        },
+        {
+          "source": "/api/completeBgvReviewServer",
+          "function": "completeBgvReviewServer"
+        },
+        {
+          "source": "/api/deleteWorkflowRequestServer",
+          "function": "deleteWorkflowRequestServer"
+        },
+        {
+          "source": "/api/createDisciplinaryActionServer",
+          "function": "createDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/deleteDisciplinaryActionServer",
+          "function": "deleteDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/completeOwnStaffPasswordChange",
+          "function": "completeOwnStaffPasswordChange"
+        },
+        {
+          "source": "/api/verifyEmployeeResetDetails",
+          "function": "verifyEmployeeResetDetails"
+        },
+        {
+          "source": "/api/updateEmployeeIdServer",
+          "function": "updateEmployeeIdServer"
+        },
+        {
+          "source": "/api/updateStaffUserServer",
+          "function": "updateStaffUserServer"
+        },
+        {
+          "source": "/api/getEngagementLeaderboardServer",
+          "function": "getEngagementLeaderboardServer"
+        },
+        {
+          "source": "/api/submitContactInquiryServer",
+          "function": "submitContactInquiryServer"
+        },
+        {
+          "source": "/api/updateSiteInfoServer",
+          "function": "updateSiteInfoServer"
+        },
+        {
+          "source": "/api/adjustLeaveBalanceServer",
+          "function": "adjustLeaveBalanceServer"
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    {
+      "target": "employee-portal",
+      "public": "dist-employee",
+      "ignore": [
+        "firebase.json",
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "headers": [
+        {
+          "source": "robots.txt",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cross-Origin-Opener-Policy",
+              "value": "same-origin-allow-popups"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "SAMEORIGIN"
+            },
+            {
+              "key": "Referrer-Policy",
+              "value": "strict-origin-when-cross-origin"
+            },
+            {
+              "key": "Content-Security-Policy",
+              "value": "default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; script-src 'self' https://static.cloudflareinsights.com https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://recaptchaenterprise.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://us-central1-hr-portal-unique-delta.cloudfunctions.net https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.google.com; img-src 'self' data: blob: https://storage.googleapis.com https://*.googleapis.com https://*.firebasestorage.app https://*.googleusercontent.com https://www.google.com https://www.gstatic.com https://udfonline.in https://*.udfonline.in https://www.transparenttextures.com; frame-src 'self' blob: https://*.firebaseapp.com https://accounts.google.com https://www.google.com/recaptcha/ https://recaptchaenterprise.googleapis.com https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com; worker-src 'self' blob:;"
+            },
+            {
+              "key": "Permissions-Policy",
+              "value": "camera=(self), microphone=(), geolocation=(self)"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            },
+            {
+              "key": "X-Robots-Tag",
+              "value": "noindex, nofollow"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(eot|otf|ttf|ttc|woff|font.css)",
+          "headers": [
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css|webp|png|jpg|svg)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "public, max-age=31536000, immutable"
+            }
+          ]
+        },
+        {
+          "source": "**/@(sw.js|sw-v2.js|registerSW.js|workbox-*.js|index.html|version.json)",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "**/*.html",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        },
+        {
+          "source": "version.json",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, must-revalidate"
+            }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "/api/getDraftSubmissionSecure",
+          "function": "getDraftSubmissionSecure"
+        },
+        {
+          "source": "/api/hashCandidatePasswordServer",
+          "function": "hashCandidatePasswordServer"
+        },
+        {
+          "source": "/api/checkGlobalUniqueness",
+          "function": "checkGlobalUniqueness"
+        },
+        {
+          "source": "/api/createStaffUser",
+          "function": "createStaffUser"
+        },
+        {
+          "source": "/api/deleteStaffUser",
+          "function": "deleteStaffUser"
+        },
+        {
+          "source": "/api/setStaffUserStatus",
+          "function": "setStaffUserStatus"
+        },
+        {
+          "source": "/api/resetStaffUserPassword",
+          "function": "resetStaffUserPassword"
+        },
+        {
+          "source": "/api/employeeGoogleLogin",
+          "function": "employeeGoogleLogin"
+        },
+        {
+          "source": "/api/employeeLogin",
+          "function": "employeeLogin"
+        },
+        {
+          "source": "/api/verifyAndResetEmployeePassword",
+          "function": "verifyAndResetEmployeePassword"
+        },
+        {
+          "source": "/api/changeEmployeePassword",
+          "function": "changeEmployeePassword"
+        },
+        {
+          "source": "/api/linkEmployeeGoogleAccount",
+          "function": "linkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/verifyEmployeePassword",
+          "function": "verifyEmployeePassword"
+        },
+        {
+          "source": "/api/unlinkEmployeeGoogleAccount",
+          "function": "unlinkEmployeeGoogleAccount"
+        },
+        {
+          "source": "/api/setupEmployeePassword",
+          "function": "setupEmployeePassword"
+        },
+        {
+          "source": "/api/selfLinkGoogleAccount",
+          "function": "selfLinkGoogleAccount"
+        },
+        {
+          "source": "/api/adminControlEmployeeAuth",
+          "function": "adminControlEmployeeAuth"
+        },
+        {
+          "source": "/api/getSecureDocumentURL",
+          "function": "getSecureDocumentURL"
+        },
+        {
+          "source": "/api/getBatchSignedViewUrls",
+          "function": "getBatchSignedViewUrls"
+        },
+        {
+          "source": "/api/moveStorageFolder",
+          "function": "moveStorageFolder"
+        },
+        {
+          "source": "/api/deleteStoragePath",
+          "function": "deleteStoragePath"
+        },
+        {
+          "source": "/api/getStorageFolderSizeServer",
+          "function": "getStorageFolderSizeServer"
+        },
+        {
+          "source": "/api/claimEmployeeProfile",
+          "function": "claimEmployeeProfile"
+        },
+        {
+          "source": "/api/getSystemMetrics",
+          "function": "getSystemMetrics"
+        },
+        {
+          "source": "/api/checkForgotPasswordEmployeeStatus",
+          "function": "checkForgotPasswordEmployeeStatus"
+        },
+        {
+          "source": "/api/resolveUsernameToEmail",
+          "function": "resolveUsernameToEmail"
+        },
+        {
+          "source": "/api/recordReferralMetricServer",
+          "function": "recordReferralMetricServer"
+        },
+        {
+          "source": "/api/syncStaffGoogleLogin",
+          "function": "syncStaffGoogleLogin"
+        },
+        {
+          "source": "/api/getUploadUrl",
+          "function": "getUploadUrl"
+        },
+        {
+          "source": "/api/setAdminClaims",
+          "function": "setAdminClaims"
+        },
+        {
+          "source": "/api/refreshAdminClaims",
+          "function": "refreshAdminClaims"
+        },
+        {
+          "source": "/api/getCorrectionChallenge",
+          "function": "getCorrectionChallenge"
+        },
+        {
+          "source": "/api/verifyCorrectionIdentity",
+          "function": "verifyCorrectionIdentity"
+        },
+        {
+          "source": "/api/submitCorrectionServer",
+          "function": "submitCorrectionServer"
+        },
+        {
+          "source": "/api/processRequestReviewServer",
+          "function": "processRequestReviewServer"
+        },
+        {
+          "source": "/api/approveOnboardingServer",
+          "function": "approveOnboardingServer"
+        },
+        {
+          "source": "/api/relieveEmployeeServer",
+          "function": "relieveEmployeeServer"
+        },
+        {
+          "source": "/api/rejoinEmployeeServer",
+          "function": "rejoinEmployeeServer"
+        },
+        {
+          "source": "/api/logClientAuditEvent",
+          "function": "logClientAuditEvent"
+        },
+        {
+          "source": "/api/completeTrainingQuizServer",
+          "function": "completeTrainingQuizServer"
+        },
+        {
+          "source": "/api/syncEmployeeToGoogleDriveServer",
+          "function": "syncEmployeeToGoogleDriveServer"
+        },
+        {
+          "source": "/api/syncSubmissionToSheetsServer",
+          "function": "syncSubmissionToSheetsServer"
+        },
+        {
+          "source": "/api/permanentDeleteEmployeeServer",
+          "function": "permanentDeleteEmployeeServer"
+        },
+        {
+          "source": "/api/restoreRecycleBinServer",
+          "function": "restoreRecycleBinServer"
+        },
+        {
+          "source": "/api/deleteSiteServer",
+          "function": "deleteSiteServer"
+        },
+        {
+          "source": "/api/promoteEmployeeServer",
+          "function": "promoteEmployeeServer"
+        },
+        {
+          "source": "/api/bulkImportEmployeesServer",
+          "function": "bulkImportEmployeesServer"
+        },
+        {
+          "source": "/api/recordDailyStreakServer",
+          "function": "recordDailyStreakServer"
+        },
+        {
+          "source": "/api/redeemRewardServer",
+          "function": "redeemRewardServer"
+        },
+        {
+          "source": "/api/sendNotificationServer",
+          "function": "sendNotificationServer"
+        },
+        {
+          "source": "/api/completeBgvReviewServer",
+          "function": "completeBgvReviewServer"
+        },
+        {
+          "source": "/api/deleteWorkflowRequestServer",
+          "function": "deleteWorkflowRequestServer"
+        },
+        {
+          "source": "/api/createDisciplinaryActionServer",
+          "function": "createDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/deleteDisciplinaryActionServer",
+          "function": "deleteDisciplinaryActionServer"
+        },
+        {
+          "source": "/api/completeOwnStaffPasswordChange",
+          "function": "completeOwnStaffPasswordChange"
+        },
+        {
+          "source": "/api/verifyEmployeeResetDetails",
+          "function": "verifyEmployeeResetDetails"
+        },
+        {
+          "source": "/api/updateEmployeeIdServer",
+          "function": "updateEmployeeIdServer"
+        },
+        {
+          "source": "/api/updateStaffUserServer",
+          "function": "updateStaffUserServer"
+        },
+        {
+          "source": "/api/getEngagementLeaderboardServer",
+          "function": "getEngagementLeaderboardServer"
+        },
+        {
+          "source": "/api/submitContactInquiryServer",
+          "function": "submitContactInquiryServer"
+        },
+        {
+          "source": "/api/updateSiteInfoServer",
+          "function": "updateSiteInfoServer"
+        },
+        {
+          "source": "/api/adjustLeaveBalanceServer",
+          "function": "adjustLeaveBalanceServer"
+        },
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "providers": {
+      "anonymous": true
+    }
+  }
+}
